@@ -22,7 +22,8 @@ graph TD
         DC01["<b>DC01 (Domain Controller)</b><br/>Windows Server 2022<br/>IP: 192.168.135.20<br/>AD DS, DNS, Sysmon, Splunk UF"]
         PC01["<b>PC01 (Workstation)</b><br/>Windows 11 Pro<br/>IP: 192.168.135.30<br/>Domain-joined, Sysmon, Splunk UF"]
         SIEM["<b>SIEM Server</b><br/>Ubuntu Server<br/>IP: 192.168.135.10<br/>Splunk Enterprise (Port 8000 / 9997)"]
-        KALI["<b>Attacker Machine (Planned)</b><br/>Kali Linux<br/>IP: 192.168.135.50"]
+        KALI["<b>Attacker Machine (Planned - Phase 2)</b><br/>Kali Linux<br/>IP: 192.168.135.50"]
+        WAZUH["<b>XDR / FIM Server (Planned - Phase 3)</b><br/>Wazuh Manager & Agents<br/>IP: 192.168.135.40"]
     end
 
     DC01 -->|Logs: WinEventLog & Sysmon :9997| SIEM
@@ -30,3 +31,5 @@ graph TD
     PC01 <-->|Auth / DNS / GPO| DC01
     KALI -.->|Attack Simulations| PC01
     KALI -.->|Attack Simulations| DC01
+    DC01 -.->|FIM / SCA / Active Response| WAZUH
+    PC01 -.->|FIM / SCA / Active Response| WAZUH
