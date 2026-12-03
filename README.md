@@ -24,7 +24,7 @@ graph TD
         SIEM["<b>SIEM Server</b><br/>Ubuntu Server<br/>IP: 192.168.135.10<br/>Splunk Enterprise (Port 8000 / 9997)"]
         KALI["<b>Attacker Machine (Planned - Phase 2)</b><br/>Kali Linux<br/>IP: 192.168.135.50"]
         WAZUH["<b>XDR / FIM Server (Planned - Phase 3)</b><br/>Wazuh Manager & Agents<br/>IP: 192.168.135.40"]
-    end ```
+    end 
 
     DC01 -->|Logs: WinEventLog & Sysmon :9997| SIEM
     PC01 -->|Logs: WinEventLog & Sysmon :9997| SIEM
@@ -32,4 +32,4 @@ graph TD
     KALI -.->|Attack Simulations| PC01
     KALI -.->|Attack Simulations| DC01
     DC01 -.->|FIM / SCA / Active Response| WAZUH
-    PC01 -.->|FIM / SCA / Active Response| WAZUH
+    PC01 -.->|FIM / SCA / Active Response| WAZUH ```
