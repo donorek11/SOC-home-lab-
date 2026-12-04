@@ -32,9 +32,10 @@ To achieve full visibility across both authentication events and low-level endpo
 
 Building the environment from scratch surfaced several real-world administrative and telemetry issues that were diagnosed and resolved:
 
-### Issue 1: Splunk Search Blocked by Minimum Free Disk Space Limit
-* **Symptom:** Splunk Web UI displayed a warning banner and paused search execution due to reaching the default `5000 MB` free disk threshold on the Ubuntu VM.
-* **Resolution:** Overrode the `[diskUsage]` stanza in `/opt/splunk/etc/system/local/server.conf` (`minFreeSpace = 500`) and restarted `Splunkd`, immediately restoring search functionality.
+### Issue 1: Splunk Search Blocked by LVM Disk Space Allocation
+* **Symptom:** Splunk Web UI displayed a warning banner and paused search execution due to reaching the minimum free disk space threshold on the Ubuntu SIEM server, despite adequate virtual disk size.
+* **Root Cause:** Ubuntu Server's default LVM configuration did not allocate 100% of the underlying virtual disk space to the root logical volume (`ubuntu-lv`).
+* **Resolution:** Extended the logical volume to consume all unallocated disk space (`lvextend -l +100%FREE` followed by `resize2fs`) and verified free space via `df -h`, immediately restoring Splunk indexing and search operations.
 
 ### Issue 2: Sysmon Logs Missing from `PC01` (`errorCode=5` / Access Denied)
 * **Symptom:** Windows Security logs (`wineventlog`) arrived from `PC01`, but `index=sysmon` returned zero events for the workstation. Inspecting `splunkd.log` revealed:
