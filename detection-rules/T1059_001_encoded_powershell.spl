@@ -1,0 +1,11 @@
+# Rule: Encoded PowerShell Execution with Inline Base64 Decoding
+# MITRE ATT&CK: T1059.001 (Command and Scripting Interpreter: PowerShell)
+# Severity: High
+
+index=sysmon EventCode=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe") (CommandLine="*-enc*" OR CommandLine="*-e *" OR CommandLine="*-EncodedCommand*")
+| rex field=CommandLine "(?i)-(?:e|en|enc|encodedcommand)\s+['\"]?(?<encoded_payload>[A-Za-z0-9+/=]+)"
+| eval decoded_raw = base64decode(encoded_payload)
+| eval decoded_clean = replace(decoded_raw, "\x00", "")
+| eval mitre_tactic="Execution", mitre_technique_id="T1059.001", mitre_technique_name="Command and Scripting Interpreter: PowerShell"
+| table _time, host, User, ParentImage, CommandLine, decoded_clean, mitre_tactic, mitre_technique_id
+| sort - _time
