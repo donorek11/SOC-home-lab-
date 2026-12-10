@@ -59,7 +59,6 @@ index=wineventlog EventCode=4625
 
 ![Password Spraying Detection Results](../images/02-password-spraying-splunk.png)
 
-*(Optional: If you uploaded the second screenshot, keep the line below; otherwise remove it)*
 ![Brute-Force Detection Results](../images/02-bruteforce-splunk.png)
 
 ---
