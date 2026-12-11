@@ -67,7 +67,7 @@ graph TD
 ### Phase 1: Endpoint & Active Directory Telemetry (Splunk)
 * [X] **Scenario 1:** Active Directory Discovery (`T1087`, `T1069`) & Encoded PowerShell Execution (`T1059.001`)
 * [X] **Scenario 2:** Password Spraying / Brute-Force Detection (`T1110`) & Automated Alerting
-* [ ] **Scenario 3:** Registry Run Key Persistence (`T1547.001`) & Scheduled Task Creation (`T1053.005`)
+* [X] **Scenario 3:** Registry Run Key Persistence (`T1547.001`) & Scheduled Task Creation (`T1053.005`)
 * [ ] **Scenario 4:** Privilege Escalation & Domain Admin Group Modification (`T1098`, `T1136`)
 * [ ] **Scenario 5:** Multi-Panel SOC Operational Dashboard in Splunk
 
