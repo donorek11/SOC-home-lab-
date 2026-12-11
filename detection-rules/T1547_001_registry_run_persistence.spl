@@ -1,0 +1,8 @@
+# Rule: Registry Run / RunOnce Key Persistence (Tuned)
+# MITRE ATT&CK: T1547.001 (Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder)
+# Severity: High
+
+index=sysmon EventCode=13 (TargetObject="*\\CurrentVersion\\Run\\*" OR TargetObject="*\\CurrentVersion\\RunOnce\\*") Image!="*\\sihost.exe" Image!="*\\msedge.exe"
+| eval mitre_tactic="Persistence", mitre_technique_id="T1547.001", mitre_technique_name="Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder"
+| table _time, host, User, Image, TargetObject, Details, mitre_tactic, mitre_technique_id
+| sort - _time
