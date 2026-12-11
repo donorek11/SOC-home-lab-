@@ -1,0 +1,8 @@
+# Rule: Scheduled Task Creation via Command Line
+# MITRE ATT&CK: T1053.005 (Scheduled Task/Job: Scheduled Task)
+# Severity: Medium
+
+index=sysmon EventCode=1 Image="*\\schtasks.exe" CommandLine="*/create*"
+| eval mitre_tactic="Persistence", mitre_technique_id="T1053.005", mitre_technique_name="Scheduled Task/Job: Scheduled Task"
+| table _time, host, User, ParentImage, Image, CommandLine, mitre_tactic, mitre_technique_id
+| sort - _time
