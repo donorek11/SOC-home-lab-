@@ -1,0 +1,13 @@
+# Rule: AD Account Creation & Privileged Group Modification
+# MITRE ATT&CK: T1136.002 (Create Account: Domain Account) / T1098 (Account Manipulation)
+# Severity: High
+
+index=wineventlog host=DC01* (EventCode=4720 OR EventCode=4728 OR EventCode=4732)
+| rex field=_raw "<Data Name='SubjectUserName'>(?<actor>[^<]+)</Data>"
+| rex field=_raw "<Data Name='TargetUserName'>(?<target_name>[^<]+)</Data>"
+| rex field=_raw "<Data Name='MemberName'>(?<member_dn>[^<]+)</Data>"
+| eval action=case(EventCode=4720, "User Account Created", EventCode=4728, "Added to Global Group", EventCode=4732, "Added to Local Group")
+| eval mitre_technique_id=case(EventCode=4720, "T1136.002", 1=1, "T1098")
+| eval mitre_tactic=case(EventCode=4720, "Persistence", 1=1, "Privilege Escalation / Persistence")
+| table _time, host, EventCode, action, actor, target_name, member_dn, mitre_tactic, mitre_technique_id
+| sort - _time
