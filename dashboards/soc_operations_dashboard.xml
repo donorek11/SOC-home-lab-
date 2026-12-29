@@ -1,0 +1,86 @@
+<form version="1.1" theme="dark">
+  <label>SOC Operations &amp; Active Directory Threat Monitor</label>
+  <fieldset submitButton="false">
+    <input type="time" token="field1">
+      <label></label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <single>
+        <title>Total Failed Logons (Event ID 4625</title>
+        <search>
+          <query>index=wineventlog EventCode=4625
+| stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>AD Account &amp; Group Changes</title>
+        <search>
+          <query>index=wineventlog host=DC01* (EventCode=4720 OR EventCode=4728 OR EventCode=4732)
+| stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Failed Logons Over Time (T1110)</title>
+        <search>
+          <query>index=wineventlog EventCode=4625
+| timechart span=1h count by host</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <chart>
+        <title>Top Targeted Accounts (Event ID 4625)</title>
+        <search>
+          <query>index=wineventlog EventCode=4625
+| rex field=_raw "&lt;Data Name='TargetUserName'&gt;(?&lt;target_user&gt;[^&lt;]+)&lt;/Data&gt;"
+| search target_user!="*$"
+| top limit=10 target_user</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.drilldown">none</option>
+        <option name="refresh.display">progressbar</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <search>
+          <query>index=sysmon (EventCode=1 (Image="*\\net.exe" OR Image="*\\net1.exe" OR Image="*\\powershell.exe" OR Image="*\\schtasks.exe") CommandLine!="*-ExecutionPolicy Restricted*") OR (EventCode=13 (TargetObject="*\\CurrentVersion\\Run\\*" OR TargetObject="*\\CurrentVersion\\RunOnce\\*") Image!="*\\sihost.exe" Image!="*\\msedge.exe" TargetObject!="*msedge_cleanup*")
+| eval alert_type=case(EventCode=13, "Registry Run Key (T1547.001)", like(Image, "%schtasks.exe"), "Scheduled Task (T1053.005)", like(Image, "%powershell.exe"), "PowerShell Exec (T1059.001)", 1=1, "AD Discovery (T1087)")
+| table _time, host, User, alert_type, Image, CommandLine, TargetObject, Details
+| sort - _time
+| head 15</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="refresh.display">progressbar</option>
+      </table>
+    </panel>
+  </row>
+</form>
