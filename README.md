@@ -68,8 +68,8 @@ graph TD
 * [X] **Scenario 1:** Active Directory Discovery (`T1087`, `T1069`) & Encoded PowerShell Execution (`T1059.001`)
 * [X] **Scenario 2:** Password Spraying / Brute-Force Detection (`T1110`) & Automated Alerting
 * [X] **Scenario 3:** Registry Run Key Persistence (`T1547.001`) & Scheduled Task Creation (`T1053.005`)
-* [ ] **Scenario 4:** Privilege Escalation & Domain Admin Group Modification (`T1098`, `T1136`)
-* [ ] **Scenario 5:** Multi-Panel SOC Operational Dashboard in Splunk
+* [X] **Scenario 4:** Privilege Escalation & Domain Admin Group Modification (`T1098`, `T1136`)
+* [X] **Scenario 5:** Multi-Panel SOC Operational Dashboard in Splunk
 
 ### Phase 2: External Adversary Simulation (Kali Linux)
 * [ ] **Scenario 6:** Network & SMB Enumeration (`T1046`)
